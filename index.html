@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Norman David - Payment Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f2f0ed;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 48px 40px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+        }
+
+        .name {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #1a1a1a;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .divider {
+            width: 48px;
+            height: 2px;
+            background: #1a1a1a;
+            margin: 16px auto;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: #6b6b6b;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 36px;
+        }
+
+        .payment-block {
+            background: #fafaf8;
+            border: 1px solid #e8e6e3;
+            border-radius: 12px;
+            padding: 28px 24px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .field-label {
+            font-size: 0.7rem;
+            color: #999;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .field-value {
+            font-size: 1.3rem;
+            color: #1a1a1a;
+            letter-spacing: 0.08em;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .copy-btn {
+            background: none;
+            border: 1px solid #d4d2cf;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.7rem;
+            color: #6b6b6b;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-family: 'Georgia', serif;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #1a1a1a;
+            color: #fff;
+            border-color: #1a1a1a;
+        }
+
+        .copy-btn.copied {
+            background: #2d6b4f;
+            color: #fff;
+            border-color: #2d6b4f;
+        }
+
+        .footer {
+            font-size: 0.72rem;
+            color: #bbb;
+            letter-spacing: 0.05em;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 class="name">NORMAN DAVID</h1>
+        <div class="divider"></div>
+        <p class="subtitle">Payment Details</p>
+
+        <div class="payment-block">
+            <div class="field">
+                <div class="field-label">Account Number</div>
+                <div class="field-value">
+                    <span id="account">33072764567</span>
+                    <button class="copy-btn" onclick="copyToClipboard('account', this)">Copy</button>
+                </div>
+            </div>
+            <div class="field">
+                <div class="field-label">Routing Number</div>
+                <div class="field-value">
+                    <span id="routing">266086554</span>
+                    <button class="copy-btn" onclick="copyToClipboard('routing', this)">Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <p class="footer">Secure payment information</p>
+    </div>
+
+    <script>
+        function copyToClipboard(id, btn) {
+            const text = document.getElementById(id).textContent;
+            navigator.clipboard.writeText(text).then(function() {
+                btn.textContent = 'Copied';
+                btn.classList.add('copied');
+                setTimeout(function() {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
